@@ -1,26 +1,26 @@
 ### Login ###
-First of all, a user needs to authenticate before sending any kind of information
-The simplest way to do it is using third party auth services, like google. There are a lot of libraries and good SDK for Golang.
-Login in Google is assumpted to be done in the frontend, therefore an auth token is returned (really a JWT token with user information) once the user is logged, and can be used to verify the identity.
+First of all, a user needs to authenticate before using endpoints, therefore, the simplest way to do it is using third party auth services, like google. Login in Google is assumed to be done in the frontend, therefore an auth token is returned (really a JWT token with user information) once the user is logged, and can be used to verify the identity.
+Once the token is verified on Google, user is searched in database in order to ensure exists, and return user information in response, including an authentication token to be sent in API calls into `Authorization: Bearer` header.
 If token is not valid, an error is returned during login process.
 
 ** Request **
-```json
+```
 POST /login/google
 
 {
-  "token": "..."}
+  "credential": "..."
 }
 ```
 
 ** Response OK **
-```json
+```
 HTTP 200
 
 {
  "user": {
    "name": "John",
    "picture_url": "http://...",
+   "auth_token": "..."
  }
 }
 ```

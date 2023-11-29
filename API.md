@@ -34,16 +34,18 @@ HTTP 422
 }
 ```
 
-### Send ticket
-This is the most important endpoint, because it's the responsible of receiving and processing the ticket information. Despiste being a process which can delay for some seconsd, it's not planned to run as a background service yet.
-To process a ticket, an image has to be sent with valid format (currently JPG, TIFF, PDF) and enough quality. If image lacks details or has not enough information, the ticket will not be processed.
-Take into consideration each request is charged in AWS, so avoid trial-and-error while uploading tickets.
+### Send receipt
+This is the most important endpoint, because it's the responsible of receiving and processing the receipt information. Despiste being a process which can delay for some seconds, it's not planned to run as a background service yet.
+In order to process a receipt, an image has to be sent with valid format (currently JPG, TIFF, PDF) and enough quality. If image lacks details or has not enough information, the receipt will not be processed.
+Take into consideration each request is charged in AWS, so avoid trial-and-error while uploading receipts.
 
 ** Request **
 ```json
-POST /ticket
-Content-type: multipart/form-data
+POST /receipt
 
+Headers:
+Content-type: multipart/form-data
+Authorization: Bearer ...
 ...
 ```
 

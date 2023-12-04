@@ -26,7 +26,7 @@ HTTP 200
 ```
 
 ** Response error **
-```json
+```
 HTTP 422
 
 {
@@ -40,7 +40,7 @@ In order to process a receipt, an image has to be sent with valid format (curren
 Take into consideration each request is charged in AWS, so avoid trial-and-error while uploading receipts.
 
 ** Request **
-```json
+```
 POST /receipt
 
 Headers:

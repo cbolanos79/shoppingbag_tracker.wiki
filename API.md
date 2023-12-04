@@ -3,7 +3,7 @@ First of all, a user needs to authenticate before using endpoints, therefore, th
 Once the token is verified on Google, user is searched in database in order to ensure exists, and return user information in response, including an authentication token to be sent in API calls into `Authorization: Bearer` header.
 If token is not valid, an error is returned during login process.
 
-** Request **
+**Request**
 ```
 POST /login/google
 
@@ -12,7 +12,7 @@ POST /login/google
 }
 ```
 
-** Response OK **
+**Response OK**
 ```
 HTTP 200
 
@@ -25,7 +25,7 @@ HTTP 200
 }
 ```
 
-** Response error **
+**Response error**
 ```
 HTTP 422
 
@@ -39,7 +39,7 @@ This is the most important endpoint, because it's the responsible of receiving a
 In order to process a receipt, an image has to be sent with valid format (currently JPG, TIFF, PDF) and enough quality. If image lacks details or has not enough information, the receipt will not be processed.
 Take into consideration each request is charged in AWS, so avoid trial-and-error while uploading receipts.
 
-** Request **
+**Request**
 ```
 POST /receipt
 
@@ -49,8 +49,8 @@ Authorization: Bearer ...
 ...
 ```
 
+**Response ok**
 ```
-** Response ok **
 {
   "message": "Ticket created successfully",
   "ticket": {
@@ -70,7 +70,7 @@ Authorization: Bearer ...
 }
 ```
 
-** Response error **
+**Response error**
 ```
 {
   "message": "Missing file"
